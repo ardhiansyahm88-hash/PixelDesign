@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HumanWolezz Studio - Jasa Desain Grafis Profesional untuk Logo, Social Media, Branding, UI/UX dan lebih banyak lagi">
+    <meta name="keywords" content="jasa desain grafis, desain logo, desain social media, branding, UI/UX design">
+    <meta name="author" content="HumanWolezz Studio">
+    <title>PixelDesign Studio - Jasa Desain Grafis Profesional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <!-- Header / Navigation -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span>🎨</span>
+                <span>PixelDesign Studio</span>
+            </div>
+            <button class="cart-button" onclick="openCart()" type="button" aria-label="Buka Keranjang">
+                <span>🛒 Keranjang</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </nav>
+    </header>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-emoji" role="img" aria-label="Sparkles">✨</div>
+                <h1>Jasa Desain Grafis Profesional</h1>
+                <p>Wujudkan Ide Kreatif Anda Bersama Tim Designer Profesional Kami!</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Project Selesai</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">300+</div>
+                        <div class="stat-label">Client Puas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Fast Response</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Services Section -->
+            <section class="services">
+                <h2 class="section-title">Layanan Kami</h2>
+                <p class="section-subtitle">Pilih layanan desain yang Anda butuhkan</p>
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Service cards akan di-generate oleh JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 PixelDesign Studio - Jasa Desain Grafis Terbaik</p>
+        <p style="margin-top: 10px; font-size: 14px;">Made with 💜 by Gopal Genk Professional Web Developer</p>
+    </footer>
+    
+    <!-- Modal Keranjang Belanja -->
+    <div class="modal" id="cartModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">🛒 Keranjang Pesanan</h2>
+                <button class="close-btn" onclick="closeCart()" type="button" aria-label="Tutup Modal">&times;</button>
+            </div>
+            
+            <!-- Cart Items Container -->
+            <div id="cartItems">
+                <!-- Cart items akan di-generate oleh JavaScript -->
+            </div>
+            
+            <!-- Cart Total -->
+            <div class="cart-total" id="cartTotal">
+                TOTAL: Rp 0
+            </div>
+            
+            <!-- Checkout Form -->
+            <form class="checkout-form" onsubmit="event.preventDefault(); checkout();">
+                <!-- Nama Lengkap -->
+                <div class="form-group">
+                    <label for="customerName">📝 Nama Lengkap *</label>
+                    <input 
+                        type="text" 
+                        id="customerName" 
+                        name="customerName"
+                        placeholder="Masukkan nama lengkap Anda" 
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+                
+                <!-- Nomor WhatsApp -->
+                <div class="form-group">
+                    <label for="customerPhone">📱 Nomor WhatsApp *</label>
+                    <input 
+                        type="tel" 
+                        id="customerPhone" 
+                        name="customerPhone"
+                        placeholder="08xxxxxxxxxx" 
+                        required
+                        pattern="[0-9]{10,15}"
+                        autocomplete="tel"
+                    >
+                </div>
+                
+                <!-- Email (Optional) -->
+                <div class="form-group">
+                    <label for="customerEmail">✉️ Email (Opsional)</label>
+                    <input 
+                        type="email" 
+                        id="customerEmail" 
+                        name="customerEmail"
+                        placeholder="email@example.com"
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <!-- Deskripsi Project -->
+                <div class="form-group">
+                    <label for="projectDesc">📋 Deskripsi Project / Kebutuhan *</label>
+                    <textarea 
+                        id="projectDesc" 
+                        name="projectDesc"
+                        rows="4" 
+                        placeholder="Jelaskan detail project yang Anda inginkan...&#10;&#10;Contoh: Saya butuh desain logo untuk bisnis kuliner saya dengan tema modern dan elegan" 
+                        required
+                    ></textarea>
+                </div>
+                
+                <!-- Upload Foto Referensi -->
+                <div class="form-group">
+                    <label for="referenceImages">📷 Upload Foto Referensi (Opsional)</label>
+                    <div class="file-upload-wrapper">
+                        <input 
+                            type="file" 
+                            id="referenceImages" 
+                            name="referenceImages"
+                            accept="image/jpeg,image/jpg,image/png,image/webp" 
+                            multiple 
+                            onchange="handleImageUpload(event)"
+                        >
+                        <label for="referenceImages" class="file-upload-label">
+                            <span class="upload-icon">📁</span>
+                            <span class="upload-text">Pilih Foto (Max 5 foto)</span>
+                        </label>
+                    </div>
+                    <!-- Image Preview Container -->
+                    <div id="imagePreview" class="image-preview">
+                        <!-- Preview images akan muncul di sini -->
+                    </div>
+                    <p class="upload-info">Format: JPG, PNG, JPEG (Max 5MB per foto)</p>
+                </div>
+                
+                <!-- Catatan Tambahan -->
+                <div class="form-group">
+                    <label for="customerNotes">📝 Catatan Tambahan (Opsional)</label>
+                    <textarea 
+                        id="customerNotes" 
+                        name="customerNotes"
+                        rows="2" 
+                        placeholder="Catatan tambahan untuk designer..."
+                    ></textarea>
+                </div>
+                
+                <!-- Submit Button -->
+                <button class="checkout-btn" type="submit">
+                    ✅ PESAN SEKARANG VIA WHATSAPP
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <section id="about-us" class="about-section">
+    <div class="zigzag-top"></div>
+    <div class="bg-pattern" style="background-color: #fcfcfc;"></div> 
+    
+    <div class="about-container">
+        
+        <div class="AboutUs">
+            <h2 style="font-family: 'Pacifico', cursive; font-size: 3rem; color: #000000;">About Us</h2>
+            <p style="font-family: 'Poppins', sans-serif; font-size: 1.8rem; color: #362f2f;">Tentang Kami</p>
+        </div>
+
+        <div class="about-content-wrapper">
+            
+            <div class="about-text-content">
+                <h3 class="mission-title">Gopal Genk</h3>
+                <p class="mission-desc">TKJ can design too. 🤘
+
+Proyek selesai, visual menyertai. Kami upgrade presentasi Tugas Akhir dari jurusan dengan sentuhan Desain Grafis!
+
+#SMKBisa #Lulus2026</p>
+                
+                <div class="mission-block">
+                    <h4 class="value-title">Visi & Misi</h4>
+                    <p class="value-desc">"Menjadi komunitas yang inspiratif dan berpengaruh dalam [Web Develoment], menciptakan lingkungan yang positif dan kontributif bagi perkembangan setiap anggotanya."</p>
+                </div>
+            </div>
+            
+                 <div class="about-image-col">
+                <img src="88cd5e01-2b87-48e0-9bb3-bee86d7db511.jpg" alt="Foto Tim Sambal Welut" class="about-team-photo">
+                <div class="photo-caption">
+                    <p>Team di balik Project ini</p>
+                </div>
+            </div>
+
+            </div>
+        </div>
+
+    </div>
+    
+    <div class="zigzag-bottom"></div>
+</section>
+
+    </main>
+
+    <footer>
+        <p>&copy; Desain By Gopal Genk🤘 </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
